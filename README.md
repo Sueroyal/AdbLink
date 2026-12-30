@@ -12,12 +12,14 @@ Windows 上的 Android 真机 / 模拟器调试工作台（便携版）：无线
 |---|---|
 | `AdbLink-v1.3.1.zip` | 运行包。整包解压后运行 `AdbLink.exe`，勿单独移动 EXE |
 | `AdbLink-v1.3.1-source.zip` | 源码包：AdbLink 源码、构建脚本与构建用二进制依赖 |
-| `AdbLink-v1.3.1-测试数据.zip` | 画质切换与缓存验证的脱敏数据 |
-| `AdbLink-v1.3.1-画质使用说明.md` | 画质控制说明（与仓库内 `docs/` 同步） |
-| `AdbLink-v1.3.1-验证报告.md` | v1.3.1 画质切换验证报告 |
-| `AdbLink-v1.3.1-画质界面.png` | 画质控制界面截图 |
+| `adblink-v1.3.1-quality-testdata.zip` | 画质切换与缓存验证的脱敏数据 |
+| `adblink-v1.3.1-quality-guide.md` | 画质控制说明（与 `docs/` 同步） |
+| `adblink-v1.3.1-verification-report.md` | v1.3.1 画质切换验证报告 |
+| `adblink-v1.3.1-quality-ui.png` | 画质控制界面截图 |
 
 下载页：<https://github.com/Sueroyal/AdbLink/releases/latest>
+
+> Release 附件名使用 ASCII：GitHub 会清除附件名中的非 ASCII 字符（中文会被删掉，空名会变成 `default`），因此附件与仓库内文档文件名不同，内容一致。
 
 ## 功能
 
