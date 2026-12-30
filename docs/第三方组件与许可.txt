@@ -1,0 +1,68 @@
+﻿AdbLink 第三方组件与许可
+========================
+
+AdbLink 自身代码为本项目所有，随包分发的第三方组件如下。
+
+
+1) Android platform-tools (adb)
+   https://developer.android.com/tools/releases/platform-tools
+   Apache License 2.0（Android SDK Terms）
+   用途：USB / TCP 设备发现、无线调试配对、shell 与截图。
+   文件：adb\adb.exe、adb\AdbWinApi.dll、adb\AdbWinUsbApi.dll 及同目录工具
+   说明：Google 官方 platform-tools 的原样副本，许可文本见 adb\NOTICE.txt。
+
+
+2) scrcpy
+   https://github.com/Genymobile/scrcpy
+   Apache License 2.0
+   用途：投屏与电脑端反向操作手机。
+   文件：scrcpy\scrcpy.exe、scrcpy\scrcpy-server 及依赖 DLL
+   说明：许可文本见 scrcpy\LICENSE.txt。
+
+
+3) WinDivert 2.2
+   https://github.com/basil00/Divert
+   LGPL v3 / GPL v2 双许可
+   用途：无 root 设备在电脑侧按时延 / 丢包 / 限速规则拦包。
+        WinDivert.dll 提供用户态 API，WinDivert64.sys 为内核驱动，
+        首次以管理员身份开启时由 DLL 自动注册为服务，停止后卸载。
+   文件：windivert\WinDivert.dll、windivert\WinDivert64.sys
+   说明：许可文本见 windivert\License.txt。
+
+
+4) Microsoft Edge WebView2
+   https://developer.microsoft.com/microsoft-edge/webview2/
+   Microsoft 软件许可条款
+   用途：承载本地 HTML 界面。
+   文件：webview2\Microsoft.Web.WebView2.Core.dll、
+        webview2\Microsoft.Web.WebView2.WinForms.dll、
+        webview2\win-x64\WebView2Loader.dll、webview2\win-x86\WebView2Loader.dll
+   说明：许可文本见 webview2\LICENSE.txt。运行时本身由系统安装，不随包分发。
+
+
+5) Lucide Icons
+   https://lucide.dev
+   ISC License
+   用途：界面图标（已内联为 web\icons.svg 中的 symbol）。
+
+
+6) .NET Framework 4.x
+   https://dotnet.microsoft.com/
+   Microsoft 许可条款
+   用途：程序运行时。Windows 10/11 系统自带，不随包分发。
+
+
+弱网功能的实现思路参考了 clumsy（MIT License，https://github.com/jagt/clumsy）
+与 MuMuNetSim 的公开说明；AdbLink 未随包分发 clumsy.exe，仅使用 WinDivert 驱动。
+
+
+7) FFmpeg 7.1 essentials_build-www.gyan.dev
+   文件为 ffmpeg\ffmpeg.exe，由独立进程处理本地视频分段、封装与校验。
+   当前测试包采用 imageio-ffmpeg 所带的 Windows x64 Gyan 构建。
+   许可文本见 ffmpeg\COPYING.txt。可用 ffmpeg\ffmpeg.exe -L 查看构建许可，
+   用 ffmpeg\ffmpeg.exe -buildconf 查看构建参数。
+   上游源代码 https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz
+   Windows 构建 https://www.gyan.dev/ffmpeg/builds/
+   相关项目 https://github.com/imageio/imageio-ffmpeg
+   本次为本地测试包。源码包提供 AdbLink 源码和构建用二进制依赖，
+   未打包 FFmpeg 全部对应源代码。对外分发前请核对配套源码和各组件的分发条款。
